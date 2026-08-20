@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mali Documents</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#ff7b00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mali Documents">
+    <meta name="description" content="Application officielle pour les documents administratifs du Mali">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjZmY3YjAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xMiAyQzEwLjUgMiA5LjUgMyA5LjUgNC41QzkuNSA1LjUgMTAgNi41IDExIDdMMTAgOC41QzkuNSA5LjUgOSAxMC41IDkgMTEuNUM5IDEzIDEwIDE0IDExLjUgMTRDMTIuNSAxNCAxMy41IDEzLjUgMTQgMTIuNUwxNSAxMUMxNiAxMC41IDE2LjUgOS41IDE2LjUgOC41QzE2LjUgNyAxNS41IDYgMTQgNkMxMy41IDYgMTMgNi4yIDEyLjUgNi41QzEyLjIgNi4yIDEyIDUuOCAxMiA5LjVDMTIgNC41IDEyLjUgMy41IDEzLjUgM0MxMy4yIDIuNCAxMi42IDIgMTIgMlpNMTIgOEMxMi44IDggMTMuNSA4LjcgMTMuNSA5LjVTMTIuOCAxMSAxMiAxMVMxMC41IDEwLjMgMTAuNSA5LjVTMTEuMiA4IDEyIDhaTTggMTJDNyAxMiA2IDEzIDYgMTRWMTZDNiAxNyA3IDE4IDggMThIMTZDMTcgMTggMTggMTcgMTggMTZWMTRDMTggMTMgMTcgMTIgMTYgMTJIMTQuNUMxNC4yIDEyLjggMTMuNCAxMy41IDEyLjUgMTMuOEMxMi4zIDEzLjkgMTIuMiAxNCAxMiAxNEMxMS44IDE0IDExLjcgMTMuOSAxMS41IDEzLjhDMTAuNiAxMy41IDkuOCAxMi44IDkuNSAxMkg4Wk04IDIwQzcgMjAgNiAyMSA2IDIySDE4QzE4IDIxIDE3IDIwIDE2IDIwSDhaIi8+PC9zdmc+">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjZmY3YjAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xMiAyQzEwLjUgMiA5LjUgMyA5LjUgNC41QzkuNSA1LjUgMTAgNi41IDExIDdMMTAgOC41QzkuNSA5LjUgOSAxMC41IDkgMTEuNUM5IDEzIDEwIDE0IDExLjUgMTRDMTIuNSAxNCAxMy41IDEzLjUgMTQgMTIuNUwxNSAxMUMxNiAxMC41IDE2LjUgOS41IDE2LjUgOC41QzE2LjUgNyAxNS41IDYgMTQgNkMxMy41IDYgMTMgNi4yIDEyLjUgNi41QzEyLjIgNi4yIDEyIDUuOCAxMiA1LjVDMTIgNC41IDEyLjUgMy41IDEzLjUgM0MxMy4yIDIuNCAxMi42IDIgMTIgMlpNMTIgOEMxMi44IDggMTMuNSA4LjcgMTMuNSA5LjVTMTIuOCAxMSAxMiAxMVMxMC41IDEwLjMgMTAuNSA5LjVTMTEuMiA4IDEyIDhaTTggMTJDNyAxMiA2IDEzIDYgMTRWMTZDNiAxNyA7IDE4IDggMThIMTZDMTcgMTggMTggMTcgMTggMTZWMTRDMTggMTMgMTcgMTIgMTYgMTJIMTQuNUMxNC4yIDEyLjggMTMuNCAxMy41IDEyLjUgMTMuOEMxMi4zIDEzLjkgMTIuMiAxNCAxMiAxNEMxMS44IDE0IDExLjcgMTMuOSAxMS41IDEzLjhDMTAuNiAxMy41IDkuOCAxMi44IDkuNSAxMkg4Wk04IDIwQzcgMjAgNiAyMSA2IDIySDE4QzE4IDIxIDE3IDIwIDE2IDIwSDhaIi8+PC9zdmc+">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #ff7b00 0%, #ff9500 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* PWA Install Button */
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff7b00;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            box-shadow: 0 4px 20px rgba(255, 123, 0, 0.3);
+            z-index: 1000;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        
+        /* Offline indicator */
+        .offline-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #f59e0b;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            z-index: 1001;
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Offline Indicator -->
+    <div id="offline-indicator" class="offline-indicator">
+        📡 Mode hors ligne - Certaines fonctionnalités peuvent être limitées
+    </div>
+
+    <!-- PWA Install Prompt -->
+    <div id="install-prompt" class="install-prompt">
+        <button id="install-button" class="flex items-center space-x-2">
+            <span>📱</span>
+            <span>Installer l'application</span>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white p-4 shadow-lg">
+        <div class="flex items-center justify-between max-w-md mx-auto">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C10.5 2 9.5 3 9.5 4.5C9.5 5.5 10 6.5 11 7L10 8.5C9.5 9.5 9 10.5 9 11.5C9 13 10 14 11.5 14C12.5 14 13.5 13.5 14 12.5L15 11C16 10.5 16.5 9.5 16.5 8.5C16.5 7 15.5 6 14 6C13.5 6 13 6.2 12.5 6.5C12.2 6.2 12 5.8 12 5.5C12 4.5 12.5 3.5 13.5 3C13.2 2.4 12.6 2 12 2ZM12 8C12.8 8 13.5 8.7 13.5 9.5S12.8 11 12 11S10.5 10.3 10.5 9.5S11.2 8 12 8ZM8 12C7 12 6 13 6 14V16C6 17 7 18 8 18H16C17 18 18 17 18 16V14C18 13 17 12 16 12H14.5C14.2 12.8 13.4 13.5 12.5 13.8C12.3 13.9 12.2 14 12 14C11.8 14 11.7 13.9 11.5 13.8C10.6 13.5 9.8 12.8 9.5 12H8ZM8 20C7 20 6 21 6 22H18C18 21 17 20 16 20H8Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold">Mali Documents</h1>
+                    <p class="text-sm opacity-90">République du Mali</p>
+                </div>
+            </div>
+            <button id="profile-btn" class="p-2 rounded-full bg-white bg-opacity-20">
+                <span class="text-white">👤</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Profile Dropdown -->
+    <div id="profile-dropdown" class="hidden absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-50 w-64">
+        <div class="p-4 border-b">
+            <div class="flex items-center space-x-3">
+                <div id="profile-photo" class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer">
+                    <span class="text-gray-600">📷</span>
+                </div>
+                <div>
+                    <div id="profile-name" class="font-medium text-gray-800">Utilisateur</div>
+                    <div class="text-sm text-gray-500">Cliquez pour modifier</div>
+                </div>
+            </div>
+        </div>
+        <div class="py-2">
+            <button id="profile-info-btn" class="w-full px-4 py-2 text-left hover:bg-gray-50 flex items-center space-x-2">
+                <span>👤</span>
+                <span>Mes informations</span>
+            </button>
+            <button id="settings-btn" class="w-full px-4 py-2 text-left hover:bg-gray-50 flex items-center space-x-2">
+                <span>⚙️</span>
+                <span>Paramètres</span>
+            </button>
+            <button id="logout-btn" class="w-full px-4 py-2 text-left hover:bg-gray-50 flex items-center space-x-2 text-red-600">
+                <span>🚪</span>
+                <span>Déconnexion</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-md mx-auto bg-white min-h-screen">
+        <!-- Navigation Tabs -->
+        <div class="flex bg-white border-b border-gray-200">
+            <button id="demande-tab" class="flex-1 py-3 px-4 text-center font-medium text-orange-500 border-b-2 border-orange-500">
+                Nouvelle Demande
+            </button>
+            <button id="suivi-tab" class="flex-1 py-3 px-4 text-center font-medium text-gray-500">
+                Suivi
+            </button>
+        </div>
+
+        <!-- Demande Content -->
+        <div id="demande-content" class="p-4">
+            <!-- Document Types -->
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold mb-4 text-gray-800">Type de document</h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="document-type p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors" data-type="cni">
+                        <div class="text-3xl mb-2">🆔</div>
+                        <div class="text-sm font-medium">Carte Nationale d'Identité</div>
+                    </button>
+                    <button class="document-type p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors" data-type="passeport">
+                        <div class="text-3xl mb-2">📘</div>
+                        <div class="text-sm font-medium">Passeport Normal</div>
+                    </button>
+                    <button class="document-type p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors" data-type="passeport-vip">
+                        <div class="text-3xl mb-2">👑</div>
+                        <div class="text-sm font-medium">Passeport V.I.P</div>
+                    </button>
+                    <button class="document-type p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors" data-type="acte">
+                        <div class="text-3xl mb-2">📄</div>
+                        <div class="text-sm font-medium">Acte de Naissance</div>
+                    </button>
+                    <button class="document-type p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors" data-type="certificat">
+                        <div class="text-3xl mb-2">📋</div>
+                        <div class="text-sm font-medium">Certificat de Nationalité</div>
+                    </button>
+                    <button class="document-type p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors" data-type="casier">
+                        <div class="text-3xl mb-2">⚖️</div>
+                        <div class="text-sm font-medium">Casier Judiciaire</div>
+                    </button>
+                    <button class="document-type p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors" data-type="residence">
+                        <div class="text-3xl mb-2">🏠</div>
+                        <div class="text-sm font-medium">Certificat de Résidence</div>
+                    </button>
+                    <button class="document-type p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors" data-type="fiche">
+                        <div class="text-3xl mb-2">📝</div>
+                        <div class="text-sm font-medium">Fiche Individuelle</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Section (Hidden initially) -->
+            <div id="form-section" class="hidden">
+                <h3 class="text-lg font-semibold mb-4 text-gray-800">Informations personnelles</h3>
+                <form id="document-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+                        <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Entrez votre nom complet" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date de naissance</label>
+                        <input type="date" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lieu de naissance</label>
+                        <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Ville de naissance" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                        <input type="tel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="+223 XX XX XX XX" required>
+                    </div>
+                    
+                    <!-- Delivery Option -->
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-medium text-gray-800 mb-3">Option de livraison</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="delivery" value="retrait" class="text-orange-500 focus:ring-orange-500" checked>
+                                <span class="ml-2 text-sm">Retrait au centre (Gratuit)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="delivery" value="domicile" class="text-orange-500 focus:ring-orange-500">
+                                <span class="ml-2 text-sm">Livraison à domicile (+5,000 FCFA)</span>
+                            </label>
+                        </div>
+                        <div id="address-section" class="hidden mt-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Adresse de livraison</label>
+                            <textarea class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" rows="2" placeholder="Entrez votre adresse complète"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full gradient-bg text-white py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                        Continuer vers le paiement
+                    </button>
+                </form>
+            </div>
+
+            <!-- Payment Section (Hidden initially) -->
+            <div id="payment-section" class="hidden">
+                <h3 class="text-lg font-semibold mb-4 text-gray-800">Mode de paiement</h3>
+                
+                <!-- Price Summary -->
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm text-gray-600">Document:</span>
+                        <span id="doc-price" class="font-medium">15,000 FCFA</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm text-gray-600">Livraison:</span>
+                        <span id="delivery-price" class="font-medium">0 FCFA</span>
+                    </div>
+                    <hr class="my-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-semibold">Total:</span>
+                        <span id="total-price" class="font-bold text-orange-500">15,000 FCFA</span>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="space-y-3 mb-6">
+                    <button class="payment-method w-full p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors flex items-center" data-method="orange">
+                        <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-white font-bold">OM</span>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-medium">Orange Money</div>
+                            <div class="text-sm text-gray-500">Paiement mobile</div>
+                        </div>
+                    </button>
+                    
+                    <button class="payment-method w-full p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors flex items-center" data-method="moov">
+                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-white font-bold">M</span>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-medium">Moov Money</div>
+                            <div class="text-sm text-gray-500">Paiement mobile</div>
+                        </div>
+                    </button>
+                    
+                    <button class="payment-method w-full p-4 border-2 border-gray-200 rounded-lg hover:border-orange-500 transition-colors flex items-center" data-method="wave">
+                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-white font-bold">W</span>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-medium">Wave</div>
+                            <div class="text-sm text-gray-500">Paiement mobile</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Payment Form -->
+                <div id="payment-form" class="hidden">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Numéro de téléphone</label>
+                            <input type="tel" id="payment-phone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="+223 XX XX XX XX" required>
+                        </div>
+                        <button id="pay-button" class="w-full gradient-bg text-white py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                            Payer <span id="payment-amount">15,000 FCFA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="back-to-form" class="w-full mt-4 py-3 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                    Retour
+                </button>
+            </div>
+
+            <!-- Success Section (Hidden initially) -->
+            <div id="success-section" class="hidden text-center py-8">
+                <div class="text-6xl mb-4">✅</div>
+                <h3 class="text-xl font-semibold text-green-600 mb-2">Paiement réussi !</h3>
+                <p class="text-gray-600 mb-4">Votre demande a été enregistrée avec succès.</p>
+                <div class="bg-green-50 p-4 rounded-lg mb-6">
+                    <p class="text-sm text-green-700">
+                        <strong>Numéro de suivi:</strong> <span id="tracking-number">ML2024001234</span>
+                    </p>
+                    <p class="text-sm text-green-700 mt-1">
+                        Vous recevrez un SMS de confirmation sous peu.
+                    </p>
+                </div>
+                <button id="new-request" class="gradient-bg text-white py-3 px-6 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                    Nouvelle demande
+                </button>
+            </div>
+        </div>
+
+        <!-- Suivi Content (Hidden initially) -->
+        <div id="suivi-content" class="hidden p-4">
+            <h2 class="text-lg font-semibold mb-4 text-gray-800">Suivi de demande</h2>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Numéro de suivi</label>
+                <div class="flex space-x-2">
+                    <input type="text" id="tracking-input" class="flex-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Ex: ML2024001234">
+                    <button id="search-tracking" class="gradient-bg text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                        Rechercher
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tracking Results -->
+            <div id="tracking-results" class="hidden">
+                <div class="card-shadow bg-white p-4 rounded-lg border">
+                    <h3 class="font-semibold text-gray-800 mb-3">Statut de votre demande</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-sm">Demande reçue</div>
+                                <div class="text-xs text-gray-500">12/12/2024 - 10:30</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-sm">Paiement confirmé</div>
+                                <div class="text-xs text-gray-500">12/12/2024 - 10:32</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-orange-500 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-sm">En cours de traitement</div>
+                                <div class="text-xs text-gray-500">En cours...</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-gray-300 rounded-full mr-3"></div>
+                            <div>
+                                <div class="font-medium text-sm text-gray-400">Prêt pour retrait/livraison</div>
+                                <div class="text-xs text-gray-400">En attente</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Info Modal -->
+    <div id="profile-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg w-full max-w-md">
+            <div class="p-4 border-b">
+                <h3 class="text-lg font-semibold">Mes informations</h3>
+            </div>
+            <div class="p-4 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Photo de profil</label>
+                    <div class="flex items-center space-x-4">
+                        <div id="modal-profile-photo" class="w-16 h-16 bg-gray-300 rounded-full flex items-center justify-center">
+                            <span class="text-gray-600">📷</span>
+                        </div>
+                        <input type="file" id="photo-input" accept="image/*" class="hidden">
+                        <button onclick="document.getElementById('photo-input').click()" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                            Changer la photo
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nom et prénom</label>
+                    <input type="text" id="user-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Entrez votre nom complet">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Numéro de téléphone</label>
+                    <input type="tel" id="user-phone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="+223 XX XX XX XX">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
+                    <textarea id="user-address" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" rows="3" placeholder="Entrez votre adresse complète"></textarea>
+                </div>
+            </div>
+            <div class="p-4 border-t flex space-x-3">
+                <button id="save-profile" class="flex-1 gradient-bg text-white py-2 rounded-lg font-medium hover:opacity-90">
+                    Enregistrer
+                </button>
+                <button id="close-profile-modal" class="flex-1 border border-gray-300 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50">
+                    Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg w-full max-w-md">
+            <div class="p-4 border-b">
+                <h3 class="text-lg font-semibold">Paramètres</h3>
+            </div>
+            <div class="p-4 space-y-4">
+                <div>
+                    <h4 class="font-medium text-gray-800 mb-3">Prix des documents</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Carte Nationale d'Identité</span>
+                            <span class="font-medium">1,000 FCFA</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Passeport Normal</span>
+                                <span class="font-medium">55,000 FCFA</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Passeport V.I.P</span>
+                                <span class="font-medium">110,000 FCFA</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Acte de Naissance</span>
+                            <span class="font-medium">100 FCFA</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Certificat de Nationalité</span>
+                            <span class="font-medium">1,000 FCFA</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Casier Judiciaire</span>
+                            <span class="font-medium">1,000 FCFA</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Certificat de Résidence</span>
+                            <span class="font-medium">1,000 FCFA</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Fiche Individuelle</span>
+                            <span class="font-medium">1,000 FCFA</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-800 mb-3">Notifications</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="text-orange-500 focus:ring-orange-500" checked>
+                            <span class="ml-2 text-sm">SMS de confirmation</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="text-orange-500 focus:ring-orange-500" checked>
+                            <span class="ml-2 text-sm">Notifications de suivi</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t">
+                <button id="close-settings-modal" class="w-full border border-gray-300 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-50">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PWA Installation
+        let deferredPrompt;
+        const installButton = document.getElementById('install-button');
+        const installPrompt = document.getElementById('install-prompt');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installPrompt.style.display = 'block';
+        });
+
+        installButton.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installPrompt.style.display = 'none';
+                }
+                deferredPrompt = null;
+            }
+        });
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swScript = `
+                    const CACHE_NAME = 'mali-documents-v1';
+                    const urlsToCache = [
+                        '/',
+                        'https://cdn.tailwindcss.com'
+                    ];
+
+                    self.addEventListener('install', (event) => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then((cache) => cache.addAll(urlsToCache))
+                        );
+                    });
+
+                    self.addEventListener('fetch', (event) => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then((response) => {
+                                    if (response) {
+                                        return response;
+                                    }
+                                    return fetch(event.request);
+                                })
+                        );
+                    });
+                `;
+
+                const blob = new Blob([swScript], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+
+                navigator.serviceWorker.register(swUrl)
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+
+        // Offline/Online Detection
+        const offlineIndicator = document.getElementById('offline-indicator');
+
+        function updateOnlineStatus() {
+            if (navigator.onLine) {
+                offlineIndicator.style.display = 'none';
+            } else {
+                offlineIndicator.style.display = 'block';
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+
+        // PWA Manifest (embedded as data URI)
+        const manifestData = {
+            "name": "Mali Documents",
+            "short_name": "Mali Docs",
+            "description": "Application officielle pour les documents administratifs du Mali",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#ffffff",
+            "theme_color": "#ff7b00",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjZmY3YjAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xMiAyQzEwLjUgMiA5LjUgMyA5LjUgNC41QzkuNSA1LjUgMTAgNi41IDExIDdMMTAgOC41QzkuNSA5LjUgOSAxMC41IDkgMTEuNUM5IDEzIDEwIDE0IDExLjUgMTRDMTIuNSAxNCAxMy41IDEzLjUgMTQgMTIuNUwxNSAxMUMxNiAxMC41IDE2LjUgOS41IDE2LjUgOC41QzE2LjUgNyAxNS41IDYgMTQgNkMxMy41IDYgMTMgNi4yIDEyLjUgNi41QzEyLjIgNi4yIDEyIDUuOCAxMiA1LjVDMTIgNC41IDEyLjUgMy41IDEzLjUgM0MxMy4yIDIuNCAxMi42IDIgMTIgMlpNMTIgOEMxMi44IDggMTMuNSA4LjcgMTMuNSA5LjVTMTIuOCAxMSAxMiAxMVMxMC41IDEwLjMgMTAuNSA5LjVTMTEuMiA4IDEyIDhaTTggMTJDNyAxMiA2IDEzIDYgMTRWMTZDNiAxNyA3IDE4IDggMThIMTZDMTcgMTggMTggMTcgMTggMTZWMTRDMTggMTMgMTcgMTIgMTYgMTJIMTQuNUMxNC4yIDEyLjggMTMuNCAxMy41IDEyLjUgMTMuOEMxMi4zIDEzLjkgMTIuMiAxNCAxMiAxNEMxMS44IDE0IDExLjcgMTMuOSAxMS41IDEzLjhDMTAuNiAxMy41IDkuOCAxMi44IDkuNSAxMkg4Wk04IDIwQzcgMjAgNiAyMSA2IDIySDE4QzE4IDIxIDE3IDIwIDE2IDIwSDhaIi8+PC9zdmc+",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                },
+                {
+                    "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjZmY3YjAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xMiAyQzEwLjUgMiA5LjUgMyA5LjUgNC41QzkuNSA1LjUgMTAgNi41IDExIDdMMTAgOC41QzkuNSA5LjUgOSAxMC41IDkgMTEuNUM5IDEzIDEwIDE0IDExLjUgMTRDMTIuNSAxNCAxMy41IDEzLjUgMTQgMTIuNUwxNSAxMUMxNiAxMC41IDE2LjUgOS41IDE2LjUgOC41QzE2LjUgNyAxNS41IDYgMTQgNkMxMy41IDYgMTMgNi4yIDEyLjUgNi41QzEyLjIgNi4yIDEyIDUuOCAxMiA1LjVDMTIgNC41IDEyLjUgMy41IDEzLjUgM0MxMy4yIDIuNCAxMi42IDIgMTIgMlpNMTIgOEMxMi44IDggMTMuNSA4LjcgMTMuNSA5LjVTMTIuOCAxMSAxMiAxMVMxMC41IDEwLjMgMTAuNSA5LjVTMTEuMiA4IDEyIDhaTTggMTJDNyAxMiA2IDEzIDYgMTRWMTZDNiAxNyA3IDE4IDggMThIMTZDMTcgMTggMTggMTcgMTggMTZWMTRDMTggMTMgMTcgMTIgMTYgMTJIMTQuNUMxNC4yIDEyLjggMTMuNCAxMy41IDEyLjUgMTMuOEMxMi4zIDEzLjkgMTIuMiAxNCAxMiAxNEMxMS44IDE0IDExLjcgMTMuOSAxMS41IDEzLjhDMTAuNiAxMy41IDkuOCAxMi44IDkuNSAxMkg4Wk04IDIwQzcgMjAgNiAyMSA2IDIySDE4QzE4IDIxIDE3IDIwIDE2IDIwSDhaIi8+PC9zdmc+",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml"
+                }
+            ]
+        };
+
+        // Create manifest link dynamically
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestURL;
+        document.head.appendChild(manifestLink);
+
+        // Tab switching
+        document.getElementById('demande-tab').addEventListener('click', function() {
+            showTab('demande');
+        });
+
+        document.getElementById('suivi-tab').addEventListener('click', function() {
+            showTab('suivi');
+        });
+
+        function showTab(tab) {
+            // Update tab styles
+            document.getElementById('demande-tab').className = tab === 'demande' 
+                ? 'flex-1 py-3 px-4 text-center font-medium text-orange-500 border-b-2 border-orange-500'
+                : 'flex-1 py-3 px-4 text-center font-medium text-gray-500';
+            
+            document.getElementById('suivi-tab').className = tab === 'suivi' 
+                ? 'flex-1 py-3 px-4 text-center font-medium text-orange-500 border-b-2 border-orange-500'
+                : 'flex-1 py-3 px-4 text-center font-medium text-gray-500';
+
+            // Show/hide content
+            document.getElementById('demande-content').classList.toggle('hidden', tab !== 'demande');
+            document.getElementById('suivi-content').classList.toggle('hidden', tab !== 'suivi');
+        }
+
+        // Document type selection
+        document.querySelectorAll('.document-type').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active state from all buttons
+                document.querySelectorAll('.document-type').forEach(btn => {
+                    btn.classList.remove('border-orange-500', 'bg-orange-50');
+                });
+                
+                // Add active state to clicked button
+                this.classList.add('border-orange-500', 'bg-orange-50');
+                
+                // Show form section
+                document.getElementById('form-section').classList.remove('hidden');
+                
+                // Update price based on document type
+                const prices = {
+                    'cni': 1000,
+                    'passeport': 55000,
+                    'passeport-vip': 110000,
+                    'acte': 100,
+                    'certificat': 1000,
+                    'casier': 1000,
+                    'residence': 1000,
+                    'fiche': 1000
+                };
+                
+                const docType = this.dataset.type;
+                const price = prices[docType];
+                document.getElementById('doc-price').textContent = price.toLocaleString() + ' FCFA';
+                updateTotalPrice();
+            });
+        });
+
+        // Delivery option handling
+        document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const addressSection = document.getElementById('address-section');
+                const deliveryPrice = document.getElementById('delivery-price');
+                
+                if (this.value === 'domicile') {
+                    addressSection.classList.remove('hidden');
+                    deliveryPrice.textContent = '5,000 FCFA';
+                } else {
+                    addressSection.classList.add('hidden');
+                    deliveryPrice.textContent = '0 FCFA';
+                }
+                updateTotalPrice();
+            });
+        });
+
+        function updateTotalPrice() {
+            const docPrice = parseInt(document.getElementById('doc-price').textContent.replace(/[^\d]/g, ''));
+            const deliveryPrice = parseInt(document.getElementById('delivery-price').textContent.replace(/[^\d]/g, ''));
+            const total = docPrice + deliveryPrice;
+            document.getElementById('total-price').textContent = total.toLocaleString() + ' FCFA';
+            document.getElementById('payment-amount').textContent = total.toLocaleString() + ' FCFA';
+        }
+
+        // Form submission
+        document.getElementById('document-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('form-section').classList.add('hidden');
+            document.getElementById('payment-section').classList.remove('hidden');
+        });
+
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active state from all buttons
+                document.querySelectorAll('.payment-method').forEach(btn => {
+                    btn.classList.remove('border-orange-500', 'bg-orange-50');
+                });
+                
+                // Add active state to clicked button
+                this.classList.add('border-orange-500', 'bg-orange-50');
+                
+                // Show payment form
+                document.getElementById('payment-form').classList.remove('hidden');
+            });
+        });
+
+        // Payment processing
+        document.getElementById('pay-button').addEventListener('click', function() {
+            const phone = document.getElementById('payment-phone').value;
+            if (!phone) {
+                alert('Veuillez entrer votre numéro de téléphone');
+                return;
+            }
+            
+            // Simulate payment processing
+            this.textContent = 'Traitement en cours...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('payment-section').classList.add('hidden');
+                document.getElementById('success-section').classList.remove('hidden');
+                
+                // Generate random tracking number
+                const trackingNumber = 'ML2024' + Math.floor(Math.random() * 900000 + 100000);
+                document.getElementById('tracking-number').textContent = trackingNumber;
+            }, 2000);
+        });
+
+        // Back to form
+        document.getElementById('back-to-form').addEventListener('click', function() {
+            document.getElementById('payment-section').classList.add('hidden');
+            document.getElementById('form-section').classList.remove('hidden');
+        });
+
+        // New request
+        document.getElementById('new-request').addEventListener('click', function() {
+            // Reset form
+            document.getElementById('document-form').reset();
+            document.getElementById('payment-form').classList.add('hidden');
+            document.getElementById('success-section').classList.add('hidden');
+            document.getElementById('form-section').classList.add('hidden');
+            
+            // Reset document selection
+            document.querySelectorAll('.document-type').forEach(btn => {
+                btn.classList.remove('border-orange-500', 'bg-orange-50');
+            });
+            
+            // Reset payment method selection
+            document.querySelectorAll('.payment-method').forEach(btn => {
+                btn.classList.remove('border-orange-500', 'bg-orange-50');
+            });
+            
+            // Reset pay button
+            const payButton = document.getElementById('pay-button');
+            payButton.textContent = 'Payer 15,000 FCFA';
+            payButton.disabled = false;
+        });
+
+        // Tracking search
+        document.getElementById('search-tracking').addEventListener('click', function() {
+            const trackingNumber = document.getElementById('tracking-input').value;
+            if (!trackingNumber) {
+                alert('Veuillez entrer un numéro de suivi');
+                return;
+            }
+            
+            // Show tracking results
+            document.getElementById('tracking-results').classList.remove('hidden');
+        });
+
+        // Profile functionality
+        document.getElementById('profile-btn').addEventListener('click', function() {
+            const dropdown = document.getElementById('profile-dropdown');
+            dropdown.classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('profile-dropdown');
+            const profileBtn = document.getElementById('profile-btn');
+            if (!dropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // Profile info modal
+        document.getElementById('profile-info-btn').addEventListener('click', function() {
+            document.getElementById('profile-dropdown').classList.add('hidden');
+            document.getElementById('profile-modal').classList.remove('hidden');
+            
+            // Load saved data
+            const savedName = localStorage.getItem('userName') || '';
+            const savedPhone = localStorage.getItem('userPhone') || '';
+            const savedAddress = localStorage.getItem('userAddress') || '';
+            const savedPhoto = localStorage.getItem('userPhoto');
+            
+            document.getElementById('user-name').value = savedName;
+            document.getElementById('user-phone').value = savedPhone;
+            document.getElementById('user-address').value = savedAddress;
+            
+            if (savedPhoto) {
+                document.getElementById('modal-profile-photo').innerHTML = `<img src="${savedPhoto}" class="w-full h-full rounded-full object-cover">`;
+            }
+        });
+
+        // Settings modal
+        document.getElementById('settings-btn').addEventListener('click', function() {
+            document.getElementById('profile-dropdown').classList.add('hidden');
+            document.getElementById('settings-modal').classList.remove('hidden');
+        });
+
+        // Photo upload
+        document.getElementById('photo-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photoData = e.target.result;
+                    document.getElementById('modal-profile-photo').innerHTML = `<img src="${photoData}" class="w-full h-full rounded-full object-cover">`;
+                    document.getElementById('profile-photo').innerHTML = `<img src="${photoData}" class="w-full h-full rounded-full object-cover">`;
+                    localStorage.setItem('userPhoto', photoData);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Save profile
+        document.getElementById('save-profile').addEventListener('click', function() {
+            const name = document.getElementById('user-name').value;
+            const phone = document.getElementById('user-phone').value;
+            const address = document.getElementById('user-address').value;
+            
+            // Save to localStorage
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userPhone', phone);
+            localStorage.setItem('userAddress', address);
+            
+            // Update profile display
+            document.getElementById('profile-name').textContent = name || 'Utilisateur';
+            
+            // Close modal
+            document.getElementById('profile-modal').classList.add('hidden');
+            
+            alert('Profil enregistré avec succès !');
+        });
+
+        // Close modals
+        document.getElementById('close-profile-modal').addEventListener('click', function() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        });
+
+        document.getElementById('close-settings-modal').addEventListener('click', function() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        });
+
+        // Load profile data on page load
+        window.addEventListener('load', function() {
+            const savedName = localStorage.getItem('userName');
+            const savedPhoto = localStorage.getItem('userPhoto');
+            
+            if (savedName) {
+                document.getElementById('profile-name').textContent = savedName;
+            }
+            
+            if (savedPhoto) {
+                document.getElementById('profile-photo').innerHTML = `<img src="${savedPhoto}" class="w-full h-full rounded-full object-cover">`;
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a5eb9c1680c79d',t:'MTc1NzA3NzMzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
